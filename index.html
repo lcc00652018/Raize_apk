@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Raízes do Acre - Anota Pedido PRO PLUS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <style>
+        :root {
+            --marrom: #6b3e26;
+            --marrom-dark: #4b2a1a;
+            --bege: #f5e6d3;
+            --card: #fffaf4;
+            --verde: #2e8b57;
+            --vermelho: #c0392b;
+            --azul: #2980b9;
+            --texto: #2d1b12;
+            --borda: #d7b899;
+            --cinza-fundo: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--cinza-fundo);
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        #login {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--marrom), var(--marrom-dark));
+            z-index: 9999;
+            padding: 15px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px 24px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.3);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: var(--marrom);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: var(--verde);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .login-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .login-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .login-box input:focus {
+            border-color: var(--marrom);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            background: var(--marrom);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .login-box button:active {
+            background: var(--marrom-dark);
+        }
+
+        #app {
+            display: none;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--marrom-dark), var(--marrom));
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,.15);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .user-badge {
+            font-size: 11px;
+            background: rgba(255,255,255,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            width: fit-content;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-header {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.15);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .left {
+            flex: 1.4;
+            width: 100%;
+        }
+
+        .right {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+            position: sticky;
+            top: 85px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .categorias {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            padding: 5px 0 10px 0;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categorias::-webkit-scrollbar {
+            display: none;
+        }
+
+        .categorias button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.2s;
+            color: #4a5568;
+        }
+
+        .categorias .active {
+            background: var(--marrom);
+            color: white;
+            border-color: var(--marrom);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: white;
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 36px;
+        }
+
+        .preco {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--marrom);
+            margin-bottom: 12px;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn-add { background: var(--verde); color: white; }
+        .btn-edit { background: var(--azul); color: white; }
+        .btn-delete { background: var(--vermelho); color: white; }
+
+        .resumo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .resumo-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .btn-limpar-tudo {
+            background: transparent;
+            border: none;
+            color: var(--vermelho);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .lista-pedido {
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 5px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .item-info {
+            font-size: 13px;
+            line-height: 1.4;
+            max-width: 65%;
+        }
+
+        .item-nome {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .item-subtotal {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .item-qtd-badge {
+            font-weight: 700;
+            color: var(--marrom);
+            margin-right: 3px;
+        }
+
+        .item-controles {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .item-controles button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            background: #edf2f7;
+            color: #4a5568;
+        }
+
+        .item-controles button:active {
+            background: #e2e8f0;
+        }
+
+        .total-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px dashed var(--borda);
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            color: var(--marrom-dark);
+        }
+
+        .box-config {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .box-config h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .box-config select, .box-config input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            margin-bottom: 6px;
+        }
+
+        .box-config input:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-acao-pedido {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.1s;
+        }
+
+        .btn-acao-pedido:active { transform: scale(0.98); }
+        .finalizar { background: var(--verde); }
+        /* FIX: botão de reimprimir oculto por padrão via CSS para garantir estado inicial correto */
+        .imprimir-btn { background: var(--marrom); }
+
+        .admin {
+            margin-top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--marrom);
+        }
+
+        .admin h2 { font-size: 16px; margin-bottom: 12px; }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .admin input, .admin select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+        }
+
+        .modal-fullscreen {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .historico-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .mobile-cart-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            padding: 12px 20px;
+            z-index: 900;
+            justify-content: space-between;
+            align-items: center;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .mobile-cart-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-cart-btn {
+            background: var(--marrom);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #printArea { display: none; }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        @media(max-width: 900px) {
+            .container { flex-direction: column; padding: 10px; }
+            .right { display: none; }
+            .right.active-mobile-modal {
+                display: block;
+                position: fixed;
+                inset: 0;
+                top: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: 2000;
+                border-radius: 0;
+                overflow-y: auto;
+                padding-bottom: 40px;
+            }
+            .mobile-cart-bar { display: flex; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+        }
+
+        @media print {
+            body * { display: none !important; }
+            #printArea, #printArea * { display: block !important; }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                margin: 0;
+                padding: 0;
+                background: white;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="login">
+    <div class="login-box">
+        <h1>RAÍZES DO ACRE</h1>
+        <h2>Anota Pedido PRO PLUS</h2>
+        
+        <div class="login-group">
+            <i class="fa-solid fa-user"></i>
+            <!-- FIX: adicionado onkeydown para acionar login com Enter -->
+            <input type="text" id="user" placeholder="Usuário" autocomplete="username" onkeydown="if(event.key==='Enter') login()">
+        </div>
+        <div class="login-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="pass" placeholder="Senha" onkeydown="if(event.key==='Enter') login()">
+        </div>
+        <button onclick="login()">ENTRAR NO SISTEMA</button>
+    </div>
+</div>
+
+<div id="app">
+    <header>
+        <div class="logo-container">
+            <span class="logo">🌿 Raízes do Acre</span>
+            <span id="userBadge" class="user-badge">operador</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn-header" onclick="abrirHistorico()"><i class="fa-solid fa-history"></i> Pedidos</button>
+            <button class="btn-header" style="background: #7f8c8d;" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i></button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="left">
+            <div class="categorias" id="categoriasContainer">
+                <button class="active" onclick="filtrar('todos', this)">Todos</button>
+                <button onclick="filtrar('salgados', this)">Salgados</button>
+                <button onclick="filtrar('espetinhos', this)">Espetinhos</button>
+                <button onclick="filtrar('executivos', this)">Executivos</button>
+                <button onclick="filtrar('porcoes', this)">Porções</button>
+                <button onclick="filtrar('burgers-regionais', this)">Burgers Regionais</button>
+                <button onclick="filtrar('acai', this)">Açaí</button>
+                <button onclick="filtrar('sucos', this)">Sucos</button>
+                <button onclick="filtrar('tradicionais', this)">Lanches Trad.</button>
+                <button onclick="filtrar('frango', this)">Lanches Frango</button>
+                <button onclick="filtrar('file', this)">Lanches Filé</button>
+                <button onclick="filtrar('acrescimos', this)">Adicionais</button>
+            </div>
+
+            <div class="grid" id="produtos"></div>
+
+            <div class="admin" id="adminPanel" style="display: none;">
+                <h2 id="adminTitle"><i class="fa-solid fa-plus-circle"></i> Cadastrar Novo Produto</h2>
+                <input type="hidden" id="editId" value="">
+                <div class="admin-grid">
+                    <input type="text" id="nome" placeholder="Nome do produto">
+                    <input type="number" step="0.01" id="preco" placeholder="Preço (Ex: 25.50)">
+                    <select id="categoria">
+                        <option value="salgados">Salgados</option>
+                        <option value="espetinhos">Espetinhos</option>
+                        <option value="executivos">Pratos Executivos</option>
+                        <option value="porcoes">Porções</option>
+                        <option value="burgers-regionais">Burgers Regionais</option>
+                        <option value="acai">Açaí</option>
+                        <option value="sucos">Sucos Naturais</option>
+                        <option value="tradicionais">Lanches Tradicionais</option>
+                        <option value="frango">Lanches com Frango</option>
+                        <option value="file">Lanches com Filé</option>
+                        <option value="acrescimos">Acréscimos / Adicionais</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button onclick="salvarProduto()" style="flex:1; background:var(--marrom); color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">Salvar</button>
+                    <button id="btnCancelarEdit" onclick="limparFormularioAdmin()" style="display:none; background:#7f8c8d; color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right" id="carrinhoLateral">
+            <div id="fecharCarrinhoMobile" style="display:none; text-align:right; margin-bottom:15px;">
+                <button onclick="toggleCarrinhoMobile(false)" style="background:#e2e8f0; border:none; padding:8px 16px; border-radius:8px; font-weight:bold;"><i class="fa-solid fa-chevron-down"></i> Voltar ao Cardápio</button>
+            </div>
+
+            <div class="resumo-header">
+                <div class="resumo-title">🧾 Pedido Atual</div>
+                <button class="btn-limpar-tudo" onclick="limparCarrinhoCompleto()">Limpar Tudo</button>
+            </div>
+            
+            <div class="lista-pedido" id="pedido"></div>
+
+            <div class="box-config">
+                <h4><i class="fa-solid fa-utensils"></i> Atendimento / Destino</h4>
+                <select id="mesa">
+                    <option value="Mesa 01">Mesa 01</option>
+                    <option value="Mesa 02">Mesa 02</option>
+                    <option value="Mesa 03">Mesa 03</option>
+                    <option value="Mesa 04">Mesa 04</option>
+                    <option value="Mesa 05">Mesa 05</option>
+                    <option value="Mesa 06">Mesa 06</option>
+                    <option value="Mesa 07">Mesa 07</option>
+                    <option value="Mesa 08">Mesa 08</option>
+                    <option value="Mesa 09">Mesa 09</option>
+                    <option value="Mesa 10">Mesa 10</option>
+                    <option value="Delivery">🛵 Delivery / Entrega</option>
+                </select>
+
+                <div id="deliveryArea" style="display: none;">
+                    <input type="text" id="cliente" placeholder="Nome do Cliente">
+                    <input type="text" id="telefone" placeholder="WhatsApp / Telefone">
+                    <input type="text" id="endereco" placeholder="Endereço Completo">
+                </div>
+            </div>
+
+            <div class="box-config">
+                <h4><i class="fa-solid fa-print"></i> Configurações do Cupom</h4>
+                <select id="tamanhoBobina">
+                    <option value="80">Bobina Térmica Padrão (80mm)</option>
+                    <option value="58">Bobina Térmica Estreita (58mm)</option>
+                </select>
+                <select id="pagamento">
+                    <option value="Dinheiro">💵 Dinheiro</option>
+                    <option value="PIX">⚡ PIX</option>
+                    <option value="Crédito">💳 Cartão de Crédito</option>
+                    <option value="Débito">💳 Cartão de Débito</option>
+                </select>
+                <select id="statusPedido">
+                    <option value="PENDENTE">⏳ Preparando (Pendente)</option>
+                    <option value="PAGO">✅ Pago / Finalizado</option>
+                </select>
+            </div>
+
+            <div class="total-box">
+                <div class="total">
+                    <span>Total Geral:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button class="btn-acao-pedido finalizar" onclick="finalizarPedido()"><i class="fa-solid fa-check-circle"></i> FINALIZAR PEDIDO</button>
+            <!-- FIX: botão de reimprimir oculto por padrão; só exibido após primeiro pedido finalizado -->
+            <button class="btn-acao-pedido imprimir-btn" id="btnImprimir" style="display:none;" onclick="dispararImpressao()"><i class="fa-solid fa-print"></i> REIMPRIMIR CUPOM</button>
+        </div>
+    </div>
+</div>
+
+<div class="mobile-cart-bar" id="mobileCartBar">
+    <div class="mobile-cart-info">
+        <span id="mobileCartQtd" style="font-size:12px; color:#718096; font-weight:bold;">0 itens adicionados</span>
+        <span id="mobileCartTotal" style="font-size:18px; font-weight:800; color:var(--marrom);">R$ 0,00</span>
+    </div>
+    <button class="mobile-cart-btn" onclick="toggleCarrinhoMobile(true)">Ver Sacola <i class="fa-solid fa-shopping-bag"></i></button>
+</div>
+
+<div class="modal-fullscreen" id="modalHistorico">
+    <div class="modal-header">
+        <h2><i class="fa-solid fa-history"></i> Histórico do Caixa Geral</h2>
+        <button onclick="fecharHistorico()" style="background:#e2e8f0; border:none; padding:10px 15px; border-radius:10px; font-weight:bold; cursor:pointer;">Fechar</button>
+    </div>
+    <div class="modal-body">
+        <div style="background:var(--card); padding:15px; border-radius:14px; border:1px solid var(--borda); margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h3 style="font-size:14px; color:#4a5568;">Faturamento do Turno</h3>
+                <h2 id="totalCaixa" style="color:var(--verde); font-size:24px; font-weight:800;">R$ 0,00</h2>
+            </div>
+            <button onclick="limparHistorico()" style="background:var(--vermelho); color:white; border:none; padding:10px 14px; border-radius:8px; font-weight:bold; font-size:12px;"><i class="fa-solid fa-trash-can"></i> Limpar / Fechar Caixa</button>
+        </div>
+        <div id="listaHistorico"></div>
+    </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+// FIX: propriedade espúria "font" removida do produto id 807
+const cardapioInicial = [
+    { id: 101, nome: "Enroladinho (Salsicha e Queijo)", preco: 7.00, categoria: "salgados" },
+    { id: 102, nome: "Quibe de Arroz", preco: 7.00, categoria: "salgados" },
+    { id: 103, nome: "Quibe de Macaxeira", preco: 7.00, categoria: "salgados" },
+    { id: 104, nome: "Saltenha", preco: 8.00, categoria: "salgados" },
+    { id: 105, nome: "Charuto", preco: 18.00, categoria: "salgados" },
+    { id: 106, nome: "Tapioca Completa", preco: 20.00, categoria: "salgados" },
+    { id: 201, nome: "Espetinho Simples", preco: 15.00, categoria: "espetinhos" },
+    { id: 202, nome: "Espetinho Completo", preco: 25.00, categoria: "espetinhos" },
+    { id: 301, nome: "Prato Executivo: Filé de Frango", preco: 30.00, categoria: "executivos" },
+    { id: 302, nome: "Prato Executivo: Filé Mignon", preco: 35.00, categoria: "executivos" },
+    { id: 303, nome: "Prato Executivo: Picanha", preco: 35.00, categoria: "executivos" },
+    { id: 401, nome: "Batata Frita P", preco: 15.00, categoria: "porcoes" },
+    { id: 402, nome: "Batata Frita G", preco: 30.00, categoria: "porcoes" },
+    { id: 403, nome: "Batata com Calabresa Acebolada", preco: 40.00, categoria: "porcoes" },
+    { id: 501, nome: "Acreaninho", preco: 20.00, categoria: "burgers-regionais" },
+    { id: 502, nome: "Raízes Acreana", preco: 22.00, categoria: "burgers-regionais" },
+    { id: 503, nome: "Raízes da Terra", preco: 25.00, categoria: "burgers-regionais" },
+    { id: 504, nome: "Raizão na Brasa", preco: 27.00, categoria: "burgers-regionais" },
+    { id: 601, nome: "Açaí na Tigela (500 ml)", preco: 25.00, categoria: "acai" },
+    { id: 602, nome: "Açaí na Jarra (1 Litro)", preco: 50.00, categoria: "acai" },
+    { id: 701, nome: "Suco Natural Copo (320 ml)", preco: 8.00, categoria: "sucos" },
+    { id: 702, nome: "Suco Natural Copo (500 ml)", preco: 10.00, categoria: "sucos" },
+    { id: 703, nome: "Suco Natural Garrafa Viagem (500 ml)", preco: 12.00, categoria: "sucos" },
+    { id: 704, nome: "Suco Natural Garrafa Viagem (1 Litro)", preco: 22.00, categoria: "sucos" },
+    { id: 705, nome: "Suco Natural Jarra (1.2 Litros)", preco: 25.00, categoria: "sucos" },
+    { id: 801, nome: "Misto Quente", preco: 7.00, categoria: "tradicionais" },
+    { id: 802, nome: "Burguer", preco: 10.00, categoria: "tradicionais" },
+    { id: 803, nome: "X Salada", preco: 15.00, categoria: "tradicionais" },
+    { id: 804, nome: "X Egg", preco: 15.00, categoria: "tradicionais" },
+    { id: 805, nome: "X Saladog", preco: 15.00, categoria: "tradicionais" },
+    { id: 806, nome: "X Salabanana", preco: 17.00, categoria: "tradicionais" },
+    { id: 807, nome: "X Bacon", preco: 17.00, categoria: "tradicionais" },
+    { id: 808, nome: "X Calabresa", preco: 17.00, categoria: "tradicionais" },
+    { id: 809, nome: "X Calabregg", preco: 18.00, categoria: "tradicionais" },
+    { id: 810, nome: "X Rango", preco: 20.00, categoria: "tradicionais" },
+    { id: 811, nome: "X Tudo", preco: 22.00, categoria: "tradicionais" },
+    { id: 901, nome: "X Frango", preco: 18.00, categoria: "frango" },
+    { id: 902, nome: "X Franburguer", preco: 20.00, categoria: "frango" },
+    { id: 903, nome: "X Frango Calabresa", preco: 20.00, categoria: "frango" },
+    { id: 904, nome: "X Frango Bacon", preco: 20.00, categoria: "frango" },
+    { id: 905, nome: "X Frango Tudo", preco: 25.00, categoria: "frango" },
+    { id: 1001, nome: "X Filé", preco: 20.00, categoria: "file" },
+    { id: 1002, nome: "X Filé Burguer", preco: 25.00, categoria: "file" },
+    { id: 1003, nome: "X Filé Calabresa", preco: 25.00, categoria: "file" },
+    { id: 1004, nome: "X Filé Bacon", preco: 25.00, categoria: "file" },
+    { id: 1005, nome: "X Filé Frango", preco: 25.00, categoria: "file" },
+    { id: 1006, nome: "X Filé Tudo", preco: 27.00, categoria: "file" },
+    { id: 1007, nome: "X Raízes do Acre", preco: 28.00, categoria: "file" },
+    { id: 1008, nome: "X Raizão", preco: 37.00, categoria: "file" },
+    { id: 1101, nome: "Adicional: Burger de Costela", preco: 10.00, categoria: "acrescimos" },
+    { id: 1102, nome: "Adicional: Filé", preco: 10.00, categoria: "acrescimos" },
+    { id: 1103, nome: "Adicional: Carne Burger", preco: 8.00, categoria: "acrescimos" },
+    { id: 1104, nome: "Adicional: Bacon", preco: 7.00, categoria: "acrescimos" },
+    { id: 1105, nome: "Adicional: Frango", preco: 7.00, categoria: "acrescimos" },
+    { id: 1106, nome: "Adicional: Leite Cond. / Pó (Açaí)", preco: 5.00, categoria: "acrescimos" },
+    { id: 1107, nome: "Adicional: Ovo", preco: 5.00, categoria: "acrescimos" },
+    { id: 1108, nome: "Adicional: Outros Acréscimos", preco: 7.00, categoria: "acrescimos" }
+];
+
+let usuario = null;
+let produtos = [];
+let carrinho = [];
+let historicoPedidos = [];
+let categoriaAtual = "todos";
+let ultimoCupomGerado = "";
+
+// FIX: helper para acesso seguro ao localStorage (falha silenciosamente em modo privado)
+function lsGet(chave) {
+    try { return localStorage.getItem(chave); } catch(e) { return null; }
+}
+function lsSet(chave, valor) {
+    try { localStorage.setItem(chave, valor); } catch(e) {}
+}
+function lsRemove(chave) {
+    try { localStorage.removeItem(chave); } catch(e) {}
+}
+
+window.onload = function() {
+    try {
+        const raw = lsGet("produtos_raizes");
+        produtos = raw ? JSON.parse(raw) : cardapioInicial;
+        if (!Array.isArray(produtos) || produtos.length === 0) produtos = cardapioInicial;
+    } catch(e) {
+        produtos = cardapioInicial;
+    }
+
+    try {
+        const rawH = lsGet("historico_raizes");
+        historicoPedidos = rawH ? JSON.parse(rawH) : [];
+        if (!Array.isArray(historicoPedidos)) historicoPedidos = [];
+    } catch(e) {
+        historicoPedidos = [];
+    }
+
+    document.getElementById("mesa").addEventListener("change", function() {
+        document.getElementById("deliveryArea").style.display = this.value === "Delivery" ? "block" : "none";
+    });
+};
+
+function login() {
+    const u = document.getElementById("user").value.trim().toLowerCase();
+    const p = document.getElementById("pass").value.trim();
+
+    if ((u === "admin" && p === "123") || (u === "garcom" && p === "123")) {
+        usuario = u;
+        document.getElementById("userBadge").innerText = u;
+        document.getElementById("login").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        document.getElementById("adminPanel").style.display = (usuario === "admin") ? "block" : "none";
+        renderizarCardapio();
+        atualizarResumoCarrinho();
+    } else {
+        alert("Credenciais incorretas. Tente novamente.");
+    }
+}
+
+function logout() {
+    if (confirm("Deseja fechar a sessão atual?")) {
+        location.reload();
+    }
+}
+
+function renderizarCardapio() {
+    const area = document.getElementById("produtos");
+    area.innerHTML = "";
+
+    const filtrados = categoriaAtual === "todos"
+        ? produtos
+        : produtos.filter(p => p.categoria === categoriaAtual);
+
+    if (filtrados.length === 0) {
+        area.innerHTML = `<p style="padding:20px; text-align:center; color:#718096; grid-column: 1/-1;">Nenhum produto cadastrado nesta categoria.</p>`;
+        return;
+    }
+
+    filtrados.forEach(prod => {
+        const itemCard = document.createElement("div");
+        itemCard.className = "card";
+        itemCard.innerHTML = `
+            <h3>${prod.nome}</h3>
+            <div>
+                <div class="preco">R$ ${prod.preco.toFixed(2)}</div>
+                <div class="card-actions">
+                    <button class="btn-add" onclick="adicionarAoCarrinho(${prod.id})"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                    ${usuario === "admin" ? `
+                        <button class="btn-edit" onclick="carregarParaEditar(${prod.id})"><i class="fa-solid fa-edit"></i> Alterar</button>
+                        <button class="btn-delete" onclick="excluirProduto(${prod.id})"><i class="fa-solid fa-trash"></i> Excluir</button>
+                    ` : ""}
+                </div>
+            </div>
+        `;
+        area.appendChild(itemCard);
+    });
+}
+
+function filtrar(cat, btn) {
+    categoriaAtual = cat;
+    document.querySelectorAll(".categorias button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderizarCardapio();
+}
+
+function adicionarAoCarrinho(id) {
+    const produto = produtos.find(p => p.id === id);
+    if (!produto) return;
+
+    const itemExistente = carrinho.find(i => i.id === id);
+    if (itemExistente) {
+        itemExistente.qtd++;
+    } else {
+        carrinho.push({ id: produto.id, nome: produto.nome, preco: produto.preco, qtd: 1 });
+    }
+
+    if (navigator.vibrate) navigator.vibrate(40);
+    atualizarResumoCarrinho();
+}
+
+function alterarQuantidadeItem(id, mudanca) {
+    const item = carrinho.find(i => i.id === id);
+    if (!item) return;
+
+    item.qtd += mudanca;
+    if (item.qtd <= 0) {
+        carrinho = carrinho.filter(i => i.id !== id);
+    }
+    atualizarResumoCarrinho();
+}
+
+function limparCarrinhoCompleto() {
+    if (carrinho.length === 0) return;
+    if (confirm("Deseja realmente esvaziar a sacola corrente?")) {
+        carrinho = [];
+        atualizarResumoCarrinho();
+    }
+}
+
+function atualizarResumoCarrinho() {
+    const area = document.getElementById("pedido");
+    area.innerHTML = "";
+    let totalGeral = 0;
+    let totalItens = 0;
+
+    carrinho.forEach(item => {
+        const subtotal = item.preco * item.qtd;
+        totalGeral += subtotal;
+        totalItens += item.qtd;
+
+        area.innerHTML += `
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-nome"><span class="item-qtd-badge">${item.qtd}x</span> ${item.nome}</span><br>
+                    <span class="item-subtotal">R$ ${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="item-controles">
+                    <button onclick="alterarQuantidadeItem(${item.id}, -1)">-</button>
+                    <button onclick="alterarQuantidadeItem(${item.id}, 1)">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    if (carrinho.length === 0) {
+        area.innerHTML = `<div style="text-align:center; padding:30px 10px; color:#a0aec0; font-size:14px;"><i class="fa-solid fa-shopping-basket" style="font-size:28px; margin-bottom:8px; display:block;"></i>Sua sacola está vazia</div>`;
+        // FIX: volta o scroll da lista ao topo ao esvaziar o carrinho
+        area.scrollTop = 0;
+    }
+
+    document.getElementById("total").innerText = `R$ ${totalGeral.toFixed(2)}`;
+    document.getElementById("mobileCartTotal").innerText = `R$ ${totalGeral.toFixed(2)}`;
+    document.getElementById("mobileCartQtd").innerText = `${totalItens} ${totalItens === 1 ? 'item adicionado' : 'itens adicionados'}`;
+}
+
+// FIX: nome do parâmetro renomeado de "carrinho" para "abrir" para não sombrear a variável global
+function toggleCarrinhoMobile(abrir) {
+    const painelCarrinho = document.getElementById("carrinhoLateral");
+    const acaoVoltar = document.getElementById("fecharCarrinhoMobile");
+
+    if (abrir) {
+        painelCarrinho.classList.add("active-mobile-modal");
+        acaoVoltar.style.display = "block";
+    } else {
+        painelCarrinho.classList.remove("active-mobile-modal");
+        acaoVoltar.style.display = "none";
+    }
+}
+
+function finalizarPedido() {
+    if (carrinho.length === 0) {
+        alert("Selecione ao menos um produto antes de finalizar!");
+        return;
+    }
+
+    const mesa = document.getElementById("mesa").value;
+    const pagamento = document.getElementById("pagamento").value;
+    const status = document.getElementById("statusPedido").value;
+
+    const agora = new Date();
+    const dataString = agora.toLocaleDateString('pt-BR');
+    const horaString = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const idUnicoPedido = Math.floor(1000 + Math.random() * 9000);
+
+    let totalGeral = 0;
+    carrinho.forEach(i => totalGeral += (i.preco * i.qtd));
+
+    let infoEntregaHtml = '';
+    let cNome = "", cFone = "", cEnd = "";
+
+    if (mesa === "Delivery") {
+        cNome = document.getElementById("cliente").value.trim() || "Não Informado";
+        cFone = document.getElementById("telefone").value.trim() || "Não Informado";
+        cEnd  = document.getElementById("endereco").value.trim() || "Não Informado";
+
+        infoEntregaHtml = `
+            <div style="font-size: 13px; margin: 8px 0; line-height: 1.4;">
+                <b>CLIENTE:</b> ${cNome}<br>
+                <b>CONTATO:</b> ${cFone}<br>
+                <b>ENTREGA:</b> ${cEnd}
+            </div>
+            <div style="border-top: 1px dashed #000; margin: 8px 0;"></div>
+        `;
+    }
+
+    let itensHtml = '';
+    carrinho.forEach(item => {
+        itensHtml += `
+            <div style="margin-bottom: 8px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span><b>${item.qtd}x</b> ${item.nome}</span>
+                    <span>R$ ${(item.preco * item.qtd).toFixed(2)}</span>
+                </div>
+            </div>
+        `;
+    });
+
+    const tamanhoBobina = document.getElementById("tamanhoBobina").value;
+    const larguraLayout = tamanhoBobina === "58" ? "54mm" : "72mm";
+
+    ultimoCupomGerado = `
+        <div style="width: ${larguraLayout}; max-width: 100%; margin: 0 auto; font-family: 'Courier New', Courier, monospace; color: #000; padding: 2px;">
+            <div style="text-align: center; margin-bottom: 8px;">
+                <h3 style="margin: 0 0 4px 0; font-size: 16px; font-weight: bold;">🌿 RAÍZES DO ACRE</h3>
+                <p style="margin: 0; font-size: 12px;">Palhoça - SC</p>
+                <div style="border: 2px solid #000; margin: 8px auto; padding: 6px; font-size: 16px; font-weight: bold; width: fit-content;">
+                    PEDIDO #${idUnicoPedido}
+                </div>
+            </div>
+            <div style="font-size: 12px; margin-bottom: 6px;">
+                <b>DATA:</b> ${dataString} &nbsp;&nbsp; <b>HORA:</b> ${horaString}<br>
+                <b>DESTINO:</b> ${mesa.toUpperCase()}
+            </div>
+            <div style="border-top: 1px dashed #000; margin: 8px 0;"></div>
+            ${infoEntregaHtml}
+            <div style="text-align: center; font-weight: bold; font-size: 13px; margin-bottom: 8px;">---------- ITENS ----------</div>
+            ${itensHtml}
+            <div style="border-top: 1px dashed #000; margin: 8px 0;"></div>
+            <div style="font-size: 13px; line-height: 1.4;">
+                <b>PAGAMENTO:</b> ${pagamento}<br>
+                <b>STATUS:</b> ${status}
+            </div>
+            <div style="border-top: 1px dashed #000; margin: 8px 0;"></div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: bold;">
+                <span>TOTAL GERAL:</span>
+                <span>R$ ${totalGeral.toFixed(2)}</span>
+            </div>
+            <div style="text-align: center; margin-top: 20px; font-size: 12px; font-style: italic;">
+                *** Obrigado pela Preferência! ***
+            </div>
+        </div>
+    `;
+
+    const dadosPedidoHistorico = {
+        id: idUnicoPedido,
+        data: `${dataString} às ${horaString}`,
+        destino: mesa,
+        total: totalGeral,
+        formaPagamento: pagamento,
+        status: status
+    };
+
+    historicoPedidos.unshift(dadosPedidoHistorico);
+
+    // FIX: usa helper lsSet; se ultrapassar 50 entradas, descarta as mais antigas
+    if (historicoPedidos.length > 50) historicoPedidos = historicoPedidos.slice(0, 30);
+    lsSet("historico_raizes", JSON.stringify(historicoPedidos));
+
+    // FIX: botão de reimprimir exibido corretamente após gerar o primeiro cupom
+    document.getElementById("btnImprimir").style.display = "flex";
+
+    dispararImpressao();
+
+    carrinho = [];
+    atualizarResumoCarrinho();
+    document.getElementById("cliente").value = "";
+    document.getElementById("telefone").value = "";
+    document.getElementById("endereco").value = "";
+
+    toggleCarrinhoMobile(false);
+}
+
+function dispararImpressao() {
+    if (!ultimoCupomGerado) {
+        alert("Nenhum cupom gerado recentemente.");
+        return;
+    }
+
+    document.getElementById("printArea").innerHTML = ultimoCupomGerado;
+
+    setTimeout(() => {
+        window.print();
+    }, 150);
+}
+
+function abrirHistorico() {
+    document.getElementById("modalHistorico").style.display = "flex";
+    const areaLista = document.getElementById("listaHistorico");
+    areaLista.innerHTML = "";
+
+    let faturamentoTurno = 0;
+
+    if (historicoPedidos.length === 0) {
+        areaLista.innerHTML = `<p style="text-align:center; padding:40px; color:#a0aec0;">Nenhum pedido finalizado neste turno.</p>`;
+    } else {
+        historicoPedidos.forEach(p => {
+            faturamentoTurno += p.total;
+            areaLista.innerHTML += `
+                <div class="historico-card">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:4px; font-size:14px;">
+                        <span>Pedido #${p.id} (${p.destino})</span>
+                        <span style="color:var(--marrom);">R$ ${p.total.toFixed(2)}</span>
+                    </div>
+                    <div style="font-size:12px; color:#718096;">
+                        <span>${p.data}</span> | <span>${p.formaPagamento}</span> | <span style="font-weight:bold; color: ${p.status === 'PAGO' ? 'var(--verde)' : '#e67e22'}">${p.status}</span>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("totalCaixa").innerText = `R$ ${faturamentoTurno.toFixed(2)}`;
+}
+
+function fecharHistorico() {
+    document.getElementById("modalHistorico").style.display = "none";
+}
+
+function limparHistorico() {
+    if (confirm("Deseja realmente limpar o histórico e fechar o caixa corrente? Esta ação não pode ser desfeita.")) {
+        historicoPedidos = [];
+        lsRemove("historico_raizes");
+        abrirHistorico();
+    }
+}
+
+function salvarProduto() {
+    const editId = document.getElementById("editId").value;
+    const nome = document.getElementById("nome").value.trim();
+    const precoRaw = document.getElementById("preco").value;
+    const categoria = document.getElementById("categoria").value;
+    const preco = parseFloat(precoRaw);
+
+    if (!nome || isNaN(preco) || preco <= 0) {
+        alert("Insira uma descrição válida e preço maior que zero.");
+        return;
+    }
+
+    if (editId) {
+        const idx = produtos.findIndex(p => p.id == editId);
+        if (idx !== -1) {
+            produtos[idx].nome = nome;
+            produtos[idx].preco = preco;
+            produtos[idx].categoria = categoria;
+        }
+    } else {
+        produtos.push({ id: Date.now(), nome, preco, categoria });
+    }
+
+    lsSet("produtos_raizes", JSON.stringify(produtos));
+    limparFormularioAdmin();
+    renderizarCardapio();
+    alert("Cardápio atualizado com sucesso!");
+}
+
+function carregarParaEditar(id) {
+    const prod = produtos.find(p => p.id === id);
+    if (!prod) return;
+
+    document.getElementById("editId").value = prod.id;
+    document.getElementById("nome").value = prod.nome;
+    document.getElementById("preco").value = prod.preco;
+    document.getElementById("categoria").value = prod.categoria;
+
+    document.getElementById("adminTitle").innerHTML = "<i class='fa-solid fa-edit'></i> Modificar Produto";
+    document.getElementById("btnCancelarEdit").style.display = "block";
+    document.getElementById("adminPanel").scrollIntoView({ behavior: 'smooth' });
+}
+
+function limparFormularioAdmin() {
+    document.getElementById("editId").value = "";
+    document.getElementById("nome").value = "";
+    document.getElementById("preco").value = "";
+    document.getElementById("adminTitle").innerHTML = "<i class='fa-solid fa-plus-circle'></i> Cadastrar Novo Produto";
+    document.getElementById("btnCancelarEdit").style.display = "none";
+}
+
+function excluirProduto(id) {
+    if (confirm("Remover definitivamente este item do cardápio?")) {
+        produtos = produtos.filter(p => p.id !== id);
+        lsSet("produtos_raizes", JSON.stringify(produtos));
+        renderizarCardapio();
+    }
+}
+</script>
+</body>
+</html>
